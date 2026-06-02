@@ -1,0 +1,90 @@
+# Placeholder for Azure Sands Resort
+
+Let’s make `preload="auto"` very simple 👇
+
+---
+
+# ⚡ What `preload="auto"` means
+
+It tells the browser:
+
+> “Download this video early, even before the user presses play.”
+
+---
+
+# 🎥 Simple example
+
+## ❌ Without preload
+
+* Page opens
+* Video waits
+* When video starts → buffering happens (loading delay)
+
+---
+
+## ✅ With `preload="auto"`
+
+* Page opens
+* Video starts downloading immediately in background
+* When autoplay happens → plays smoothly without lag
+
+---
+
+# 🏝️ Real-world for your resort website
+
+For your hero beach video:
+
+### Without preload
+
+* User sees blank or loading delay
+* Video starts late
+* Feels slow website ❌
+
+### With preload="auto"
+
+* Video loads instantly in background
+* Smooth cinematic experience
+* Premium luxury feel ✅
+
+---
+
+# 🧠 Simple meaning
+
+👉 `preload="auto"` = “Load the video early before user plays it”
+
+---
+
+# 📊 Preload options (very simple)
+
+| Value      | Meaning                         |
+| ---------- | ------------------------------- |
+| `none`     | don’t load video until clicked  |
+| `metadata` | load only info (duration, size) |
+| `auto`     | load full video early           |
+
+---
+
+# ⚠️ Important for your case
+
+For **background hero video (resort website)**:
+
+✔ Use `auto` ONLY if:
+
+* video is small (<10MB)
+* optimized (1080p, compressed)
+
+❌ Don’t use `auto` if video is heavy (slow internet issues)
+
+---
+
+# 🧠 One-line summary
+
+👉 `preload="auto"` = “Download video early so it plays instantly without waiting”
+
+---
+
+If you want, I can next show you:
+✅ Perfect loading strategy (mobile vs desktop video switching)
+✅ OR how to make hero video load like Netflix-style smooth background
+✅ OR full luxury resort homepage animation setup
+--------------------------------------------------------------------------------------------
