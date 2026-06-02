@@ -1,0 +1,102 @@
+﻿/* ============================================================
+   VINTAGE LUXURY GLOBAL STYLES — The Azure Sands Resort
+   Aged parchment, mahogany ink, antique gold ornaments
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #F5ECD7;
+  font-family: "EB Garamond", "Garamond", Georgia, serif;
+  color: #1A0F0A;
+}
+
+/* Vintage cream parchment scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #EDE0C4; }
+::-webkit-scrollbar-thumb { background: #B8860B; border: 2px solid #EDE0C4; }
+::-webkit-scrollbar-thumb:hover { background: #8B6508; }
+
+/* ── Keyframes ─────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Scroll Reveal ──────────────────────────────────────── */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-visible { opacity: 1; transform: translateY(0); }
+
+/* ── Vintage Ornamental Divider ─────────────────────────── */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 auto 32px;
+  max-width: 300px;
+  color: #B8860B;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #B8860B, transparent);
+}
+
+/* ── Section Label (track caps) ────────────────────────── */
+.vintage-label {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #B8860B;
+}
+
+/* ── Gold Hover Cards ───────────────────────────────────── */
+.luxury-hover-card {
+  transition: all 0.35s ease !important;
+}
+.luxury-hover-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 32px rgba(44,24,16,0.1), 4px 4px 0 #B8860B !important;
+  border-color: #B8860B !important;
+}
+
+/* ── Parchment Paper Texture overlay (CSS-only noise) ───── */
+.parchment-bg {
+  background-color: #F5ECD7;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* ── Sepia image tint utility ───────────────────────────── */
+.sepia-tint { filter: sepia(20%) contrast(105%) brightness(0.98); }
+
+/* ── Gold text gradient ─────────────────────────────────── */
+.gold-text {
+  background: linear-gradient(135deg, #9A7A2E 0%, #D4AF5A 50%, #B8860B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
