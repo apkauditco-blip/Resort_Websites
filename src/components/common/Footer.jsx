@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { Box, Container, Grid, Typography, Link, TextField, Button, IconButton, Stack, Divider } from '@mui/material';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import FacebookIcon from '@mui/icons-material/Facebook';
@@ -18,9 +19,9 @@ const Footer = ({
     { label: 'Concierge Contact', path: '/contact' },
   ],
   roomLinks = [
-    { label: 'Oceanfront Pool Villa', path: '/rooms#villa' },
-    { label: 'Azure Jacuzzi Suite', path: '/rooms#suite' },
-    { label: 'Tropical Garden Cottage', path: '/rooms#cottage' },
+    { label: 'Oceanfront Pool Villa', path: '/rooms' },
+    { label: 'Azure Jacuzzi Suite', path: '/rooms' },
+    { label: 'Tropical Garden Cottage', path: '/rooms' },
   ],
   contactInfo = {
     address: 'Beach No. 5, Havelock Island, Andaman and Nicobar Islands, India',
@@ -32,6 +33,30 @@ const Footer = ({
   },
 }) => {
   const [emailValue, setEmailValue] = useState('');
+
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isAtHome = location.pathname === '/';
+
+  const pathToSectionMap = {
+    '/': 'hero',
+    '/about': 'about',
+    '/rooms': 'rooms',
+    '/offers': 'offers',
+    '/gallery': 'gallery',
+    '/contact': 'contact',
+  };
+
+  const handleLinkClick = (e, path) => {
+    const sectionId = pathToSectionMap[path];
+    if (isAtHome && sectionId) {
+      e.preventDefault();
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -106,11 +131,14 @@ const Footer = ({
             </Typography>
             <Stack spacing={1.5}>
               {quickLinks.map((link) => (
-                <Link key={link.label} href={link.path} underline="none" sx={{
-                  fontFamily: '"EB Garamond", serif', color: 'rgba(245,236,215,0.7)',
-                  fontSize: '1rem', transition: 'all 0.2s ease',
-                  '&:hover': { color: '#C9A84C', paddingLeft: '4px' },
-                }}>
+                <Link key={link.label} component={RouterLink} to={link.path} underline="none"
+                  onClick={(e) => handleLinkClick(e, link.path)}
+                  sx={{
+                    fontFamily: '"EB Garamond", serif', color: 'rgba(245,236,215,0.7)',
+                    fontSize: '1rem', transition: 'all 0.2s ease',
+                    '&:hover': { color: '#C9A84C', paddingLeft: '4px' },
+                  }}
+                >
                   {link.label}
                 </Link>
               ))}
@@ -127,16 +155,20 @@ const Footer = ({
             </Typography>
             <Stack spacing={1.5}>
               {roomLinks.map((link) => (
-                <Link key={link.label} href={link.path} underline="none" sx={{
-                  fontFamily: '"EB Garamond", serif', color: 'rgba(245,236,215,0.7)',
-                  fontSize: '1rem', transition: 'all 0.2s ease',
-                  '&:hover': { color: '#C9A84C', paddingLeft: '4px' },
-                }}>
+                <Link key={link.label} component={RouterLink} to={link.path} underline="none"
+                  onClick={(e) => handleLinkClick(e, link.path)}
+                  sx={{
+                    fontFamily: '"EB Garamond", serif', color: 'rgba(245,236,215,0.7)',
+                    fontSize: '1rem', transition: 'all 0.2s ease',
+                    '&:hover': { color: '#C9A84C', paddingLeft: '4px' },
+                  }}
+                >
                   {link.label}
                 </Link>
               ))}
             </Stack>
           </Grid>
+
 
           {/* Column 4: Newsletter */}
           <Grid item xs={12} sm={4} md={3}>

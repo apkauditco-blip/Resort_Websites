@@ -1,14 +1,23 @@
 import React from 'react';
 import { Box, Container, Grid, Typography, Button } from '@mui/material';
 import MainLayout from '../../layouts/MainLayout';
+import useSEO from '../../hooks/useSEO';
+import IMAGES from '../../constants/images';
 
 const About = () => {
   const handleWhatsAppDirect = () => {
     window.open(
-      'https://wa.me/917695042440?text=Hello%20Azure%20Sands%20Resort!%20I%20would%20like%20to%20learn%20more%20about%20your%20resort.',
+      'https://wa.me/917695042440?text=Hello%20Azure%20Sands%20Resort!%20I%20am%20inquiring%20about%20your%20story%20and%20heritage.',
       '_blank'
     );
   };
+
+  useSEO({
+    title: 'Our Heritage & Eco-Luxury Story | The Azure Sands Resort',
+    description: 'Learn about the heritage of The Azure Sands Resort & Spa. Established in 1994, we combine eco-luxury architectural design with sustainable island preservation in Havelock.',
+    keywords: 'The Azure Sands history, eco-friendly resort Havelock, sustainable luxury hotel Andaman, Havelock resort reviews, Andaman resort heritage',
+    ogImage: IMAGES.sunsetHammock,
+  });
 
   return (
     <MainLayout currentPath="/about" isHeroTransparent={false} onWhatsAppClick={handleWhatsAppDirect}>
@@ -29,9 +38,10 @@ const About = () => {
               >
                 Crafted For Timeless Journeys
               </Typography>
-              <Typography variant="h2" sx={{ mb: 3, lineHeight: 1.2 }}>
+              <Typography variant="h2" component="h1" sx={{ mb: 3, lineHeight: 1.2 }}>
                 The Story Behind Azure Sands Resort & Spa
               </Typography>
+
               <Typography variant="body1" sx={{ mb: 3, lineHeight: 1.8 }}>
                 Nestled on the pristine shores of Havelock Island, Azure Sands Resort blends inspired local design with world-class hospitality.
                 Every villa, walkway and poolside retreat has been created to honor the natural beauty of the Andaman Sea while offering modern comforts.

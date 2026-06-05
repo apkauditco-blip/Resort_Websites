@@ -11,15 +11,16 @@ import {
   IconButton,
 } from '@mui/material';
 import ZoomInIcon from '@mui/icons-material/ZoomIn';
+import IMAGES from '../../constants/images';
 
 const GalleryGrid = ({
   images = [
-    { title: 'Infinity Ocean Pool', category: 'resort', url: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80' },
-    { title: 'Oceanfront Pool Villa Bedroom', category: 'villas', url: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80' },
-    { title: 'Havelock Sunset Shore', category: 'beach', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80' },
-    { title: 'Scuba Diving Adventure', category: 'experiences', url: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80' },
-    { title: 'Private Jacuzzi Suite', category: 'villas', url: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80' },
-    { title: 'Sunset Candlelit Dinner', category: 'experiences', url: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Infinity Ocean Pool', category: 'resort', url: IMAGES.oceanPoolVilla },
+    { title: 'Oceanfront Pool Villa Bedroom', category: 'villas', url: IMAGES.gardenCottage },
+    { title: 'Havelock Sunset Shore', category: 'beach', url: IMAGES.beachScenery },
+    { title: 'Scuba Diving Adventure', category: 'experiences', url: IMAGES.scubaAdventure },
+    { title: 'Private Jacuzzi Suite', category: 'villas', url: IMAGES.jacuzziSuite },
+    { title: 'Sunset Candlelit Dinner', category: 'experiences', url: IMAGES.sunsetHammock },
   ],
   categories = [
     { key: 'all', label: 'All Media' },
@@ -97,6 +98,7 @@ const GalleryGrid = ({
                 component="img"
                 image={image.url}
                 alt={image.title}
+                loading="lazy"
                 sx={{
                   position: 'absolute', inset: 0, width: '100%', height: '100%',
                   objectFit: 'cover', filter: 'sepia(15%) contrast(105%)',

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Box,
   Typography,
@@ -26,6 +26,7 @@ import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import HourglassEmptyIcon from '@mui/icons-material/HourglassEmpty';
 import HotelIcon from '@mui/icons-material/Hotel';
 import LocalOfferIcon from '@mui/icons-material/LocalOffer';
+import useSEO from '../../hooks/useSEO';
 
 /**
  * Responsive, Premium Admin Dashboard Page.
@@ -35,6 +36,26 @@ import LocalOfferIcon from '@mui/icons-material/LocalOffer';
 const Dashboard = () => {
   const [activeModule, setActiveModule] = useState('overview');
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useSEO({
+    title: 'Operations Desk & Concierge | The Azure Sands Resort',
+    description: 'Internal resort reservations dashboard.',
+    keywords: 'admin, operations, concierge',
+  });
+
+  // Inject robots noindex, nofollow to prevent search engine indexing of the admin panel
+  useEffect(() => {
+    let robotsEl = document.querySelector('meta[name="robots"]');
+    if (!robotsEl) {
+      robotsEl = document.createElement('meta');
+      robotsEl.setAttribute('name', 'robots');
+      document.head.appendChild(robotsEl);
+    }
+    robotsEl.setAttribute('content', 'noindex, nofollow');
+    return () => {
+      if (robotsEl) robotsEl.setAttribute('content', 'index, follow');
+    };
+  }, []);
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -49,6 +70,7 @@ const Dashboard = () => {
     alert('Logged out from operations desk.');
     window.location.href = '/';
   };
+
 
   // Dynamic Header title mapper
   const getHeaderTitle = () => {
@@ -267,13 +289,14 @@ const Dashboard = () => {
                 </Typography>
               </Box>
               <Avatar
-                src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=100&q=80"
+                src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=100&q=60&fm=webp"
                 alt="Profile Admin"
                 sx={{
                   border: '2px solid rgba(0, 119, 182, 0.3)',
                   boxShadow: '0 4px 10px rgba(0, 119, 182, 0.1)',
                 }}
               />
+
             </Stack>
           </Toolbar>
         </AppBar>

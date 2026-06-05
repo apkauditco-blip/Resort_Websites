@@ -13,6 +13,8 @@ import MainLayout from '../../layouts/MainLayout';
 import RoomCard from '../../components/rooms/RoomCard';
 import RoomDetailsCard from '../../components/rooms/RoomDetailsCard';
 import WhatsAppButton from '../../components/common/WhatsAppButton';
+import useSEO from '../../hooks/useSEO';
+import IMAGES from '../../constants/images';
 
 // Mock Room Details Dataset representing full resort inventories
 const ROOMS_DATA = [
@@ -26,11 +28,11 @@ const ROOMS_DATA = [
     maxGuests: 3,
     size: '120 sqm',
     view: 'Ocean View',
-    image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80',
+    image: IMAGES.oceanPoolVilla,
     images: [
-      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80',
+      IMAGES.villaDetail1,
+      IMAGES.villaDetail2,
+      IMAGES.villaDetail3,
     ],
     categorizedAmenities: {
       'In-Villa Comforts': ['Private 15m Infinity Pool', 'Teak Sun Deck & Daybeds', 'Outdoor Rain Shower', 'Walk-in Wardrobe'],
@@ -49,11 +51,11 @@ const ROOMS_DATA = [
     maxGuests: 2,
     size: '85 sqm',
     view: 'Lagoon View',
-    image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80',
+    image: IMAGES.jacuzziSuite,
     images: [
-      'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80',
+      IMAGES.jacuzziSuite,
+      IMAGES.gardenCottage,
+      IMAGES.oceanPoolVilla,
     ],
     categorizedAmenities: {
       'In-Room Highlights': ['Private Balcony Hot Tub', 'Furnished Outdoor Lounge', 'Spacious Bath with Tub', 'Vanity Counters'],
@@ -72,11 +74,11 @@ const ROOMS_DATA = [
     maxGuests: 4,
     size: '70 sqm',
     view: 'Garden View',
-    image: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80',
+    image: IMAGES.gardenCottage,
     images: [
-      'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80',
+      IMAGES.gardenCottage,
+      IMAGES.oceanPoolVilla,
+      IMAGES.jacuzziSuite,
     ],
     categorizedAmenities: {
       'Eco-Luxe Comforts': ['Private Timber Sun Deck', 'Lush Enclosed Garden', 'Outdoor Garden Stone Tub', 'Handwoven Cotton Hammocks'],
@@ -98,6 +100,13 @@ const Rooms = () => {
     search: '',
     view: 'all',
     guests: 'all',
+  });
+
+  useSEO({
+    title: 'Luxury Villas & Suites | The Azure Sands Resort Havelock',
+    description: 'Discover our signature beach villas and luxury suites in Havelock Island. Built with local padauk woods, private pools, jacuzzi tubs, and 180-degree ocean views.',
+    keywords: 'Havelock villa booking, private pool villa Andaman, luxury hotel suites Havelock, beach cottage Andaman, resort room rates Havelock, oceanfront villa',
+    ogImage: IMAGES.oceanPoolVilla,
   });
 
   const handleFilterChange = (e) => {
@@ -161,9 +170,10 @@ const Rooms = () => {
                 >
                   Our Curated Sanctuaries
                 </Typography>
-                <Typography variant="h2" sx={{ mb: 2.5 }}>
+                <Typography variant="h2" component="h1" sx={{ mb: 2.5 }}>
                   Signature Villas & Private Suites
                 </Typography>
+
                 <Typography variant="body1" sx={{ maxWidth: '640px', mx: 'auto', color: 'text.secondary' }}>
                   Explore our luxury pads in Havelock, Andaman. Every sanctuary incorporates natural red padauk timbers, 
                   glass-enclosed living spaces, and sweeping panoramas of paradise.

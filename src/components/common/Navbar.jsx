@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
   AppBar, Toolbar, Typography, Button, IconButton, Box,
   Container, Drawer, List, ListItem, ListItemButton, ListItemText,
@@ -7,6 +8,15 @@ import {
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+
+const pathToSectionMap = {
+  '/': 'hero',
+  '/about': 'about',
+  '/rooms': 'rooms',
+  '/offers': 'offers',
+  '/gallery': 'gallery',
+  '/contact': 'contact',
+};
 
 const Navbar = ({
   logoText = 'THE AZURE SANDS',
@@ -25,7 +35,13 @@ const Navbar = ({
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
 
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isAtHome = location.pathname === '/';
+
+  // Toggle solid/transparent navbar style based on scroll
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 80);
     if (isHeroTransparent) {
@@ -36,6 +52,40 @@ const Navbar = ({
     }
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isHeroTransparent]);
+
+  // Active section tracking via IntersectionObserver (Homepage scroll highlighting)
+  useEffect(() => {
+    if (!isAtHome) return;
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-30% 0px -40% 0px',
+      threshold: 0.1,
+    };
+
+    const observerCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    const ids = Object.values(pathToSectionMap);
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) observer.unobserve(el);
+      });
+    };
+  }, [isAtHome]);
 
   const isOpaque = !isHeroTransparent || scrolled;
 
@@ -52,6 +102,36 @@ const Navbar = ({
   const linkColor = isOpaque ? '#1A0F0A' : 'rgba(245,236,215,0.9)';
   const activeColor = '#B8860B';
 
+  const handleNavClick = (e, path) => {
+    const sectionId = pathToSectionMap[path];
+    if (isAtHome && sectionId) {
+      // Home page: perform smooth scrolling to section
+      e.preventDefault();
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+      setMobileOpen(false);
+    } else {
+      // Other pages: perform standard client-side React Router navigation
+      e.preventDefault();
+      navigate(path);
+      setMobileOpen(false);
+    }
+  };
+
+  const checkIsActive = (item) => {
+    if (isAtHome) {
+      const sectionId = pathToSectionMap[item.path];
+      if (sectionId) {
+        return activeSection === sectionId;
+      }
+      return location.pathname === item.path;
+    } else {
+      return location.pathname === item.path;
+    }
+  };
+
   const drawerContent = (
     <Box sx={{ p: 4, height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: '#FDFAF4' }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4, pb: 3, borderBottom: '1px solid #D9C9A8' }}>
@@ -65,12 +145,12 @@ const Navbar = ({
 
       <List sx={{ mb: 'auto' }}>
         {navItems.map((item) => {
-          const isActive = currentPath === item.path;
+          const isActive = checkIsActive(item);
           return (
             <ListItem key={item.label} disablePadding>
               <ListItemButton
                 href={item.path}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleNavClick(e, item.path)}
                 sx={{
                   py: 1.5, mb: 0.5,
                   borderLeft: isActive ? '3px solid #B8860B' : '3px solid transparent',
@@ -115,42 +195,54 @@ const Navbar = ({
           <Toolbar disableGutters sx={{ height: { xs: 68, md: 88 }, transition: 'height 0.3s ease' }}>
 
             {/* Logo */}
-            <Typography component="a" href="/" variant="h5" noWrap sx={{
-              mr: 3, flexGrow: { xs: 1, md: 0 }, textDecoration: 'none', color: 'inherit',
-              fontFamily: '"Cormorant Garamond", serif', fontWeight: 700, letterSpacing: '0.12em',
-              fontSize: { xs: '1rem', md: '1.2rem' },
-            }}>
+            <Typography
+              component="a"
+              href="/"
+              onClick={(e) => handleNavClick(e, '/')}
+              variant="h5"
+              noWrap
+              sx={{
+                mr: 3, flexGrow: { xs: 1, md: 0 }, textDecoration: 'none', color: 'inherit',
+                fontFamily: '"Cormorant Garamond", serif', fontWeight: 700, letterSpacing: '0.12em',
+                fontSize: { xs: '1rem', md: '1.2rem' },
+              }}
+            >
               {logoText}
             </Typography>
 
-            {/* Thin gold rule separator — desktop only */}
+            {/* Thin separator — desktop only */}
             <Box sx={{ display: { xs: 'none', md: 'block' }, width: '1px', height: 32, backgroundColor: '#D9C9A8', mr: 3 }} />
 
             {/* Desktop Nav */}
             <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, justifyContent: 'center', gap: 0.5 }}>
               {navItems.map((item) => {
-                const isActive = currentPath === item.path;
+                const isActive = checkIsActive(item);
                 return (
-                  <Button key={item.label} href={item.path} sx={{
-                    borderRadius: 0,
-                    fontFamily: '"Montserrat", sans-serif',
-                    fontWeight: isActive ? 700 : 500,
-                    fontSize: '0.72rem',
-                    letterSpacing: '0.16em',
-                    textTransform: 'uppercase',
-                    px: 2, py: 1,
-                    color: isActive ? activeColor : linkColor,
-                    position: 'relative',
-                    backgroundColor: 'transparent',
-                    '&:hover': { color: activeColor, backgroundColor: 'transparent' },
-                    '&::after': {
-                      content: '""', position: 'absolute', bottom: 4, left: '20%',
-                      width: isActive ? '60%' : '0%', height: '1px',
-                      backgroundColor: '#B8860B',
-                      transition: 'width 0.3s ease',
-                    },
-                    '&:hover::after': { width: '60%' },
-                  }}>
+                  <Button
+                    key={item.label}
+                    href={item.path}
+                    onClick={(e) => handleNavClick(e, item.path)}
+                    sx={{
+                      borderRadius: 0,
+                      fontFamily: '"Montserrat", sans-serif',
+                      fontWeight: isActive ? 700 : 500,
+                      fontSize: '0.72rem',
+                      letterSpacing: '0.16em',
+                      textTransform: 'uppercase',
+                      px: 2, py: 1,
+                      color: isActive ? activeColor : linkColor,
+                      position: 'relative',
+                      backgroundColor: 'transparent',
+                      '&:hover': { color: activeColor, backgroundColor: 'transparent' },
+                      '&::after': {
+                        content: '""', position: 'absolute', bottom: 4, left: '20%',
+                        width: isActive ? '60%' : '0%', height: '1px',
+                        backgroundColor: '#B8860B',
+                        transition: 'width 0.3s ease',
+                      },
+                      '&:hover::after': { width: '60%' },
+                    }}
+                  >
                     {item.label}
                   </Button>
                 );

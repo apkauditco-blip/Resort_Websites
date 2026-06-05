@@ -20,6 +20,7 @@ import GroupIcon from '@mui/icons-material/Group';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import IMAGES from '../../constants/images';
 
 /**
  * Reusable Room Details Presentation Component (Six Senses & Marriott style).
@@ -38,9 +39,9 @@ const RoomDetailsCard = ({
     size: '120 sqm',
     view: '180° Ocean View',
     images: [
-      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80', // Bedroom overlooking pool
-      'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1200&q=80', // Premium lounge
-      'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', // Premium bathroom
+      IMAGES.villaDetail1, // Bedroom overlooking pool
+      IMAGES.villaDetail2, // Premium lounge
+      IMAGES.villaDetail3, // Premium bathroom
     ],
     categorizedAmenities: {
       'In-Villa Comforts': ['Private 15m Infinity Pool', 'Teak Sun Deck & Daybeds', 'Outdoor Rain Shower', 'Walk-in Wardrobe'],
@@ -135,6 +136,7 @@ const RoomDetailsCard = ({
                 component="img"
                 src={room.images[activeImageIndex]}
                 alt={room.title}
+                loading="lazy"
                 sx={{
                   position: 'absolute',
                   top: 0,
@@ -169,7 +171,7 @@ const RoomDetailsCard = ({
                     },
                   }}
                 >
-                  <img src={img} alt={`Thumbnail ${idx}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src={img} alt={`Thumbnail ${idx}`} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </Box>
               ))}
             </Stack>
@@ -190,7 +192,7 @@ const RoomDetailsCard = ({
             >
               {room.subtitle || 'EXCLUSIVE HAVELOCK SANCTUARY'}
             </Typography>
-            <Typography variant="h3" sx={{ mb: 3 }}>
+            <Typography variant="h3" component="h1" sx={{ mb: 3 }}>
               {room.title}
             </Typography>
 

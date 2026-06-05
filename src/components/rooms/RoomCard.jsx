@@ -38,7 +38,7 @@ const RoomCard = ({
 
       {/* Image */}
       <Box sx={{ overflow: 'hidden', position: 'relative', pt: '66%' }}>
-        <CardMedia component="img" image={image} alt={title} sx={{
+        <CardMedia component="img" image={image} alt={title} loading="lazy" sx={{
           position: 'absolute', inset: 0, width: '100%', height: '100%',
           objectFit: 'cover', filter: 'sepia(12%) contrast(105%)',
           transition: 'transform 1.2s ease',
@@ -117,4 +117,5 @@ RoomCard.propTypes = {
   view: PropTypes.string, amenities: PropTypes.arrayOf(PropTypes.string), onBookClick: PropTypes.func,
 };
 
-export default RoomCard;
+export default React.memo(RoomCard);
+

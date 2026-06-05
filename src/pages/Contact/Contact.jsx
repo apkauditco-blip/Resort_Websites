@@ -11,12 +11,12 @@ import {
 import MainLayout from '../../layouts/MainLayout';
 import ContactForm from '../../components/contact/ContactForm';
 import WhatsAppButton from '../../components/common/WhatsAppButton';
-
-// Icon imports
+import useSEO from '../../hooks/useSEO';
+import IMAGES from '../../constants/images';
 import PhoneIcon from '@mui/icons-material/Phone';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
-import RoomIcon from '@mui/icons-material/Room';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import RoomIcon from '@mui/icons-material/Room';
 
 /**
  * Responsive, Premium Contact Page for The Azure Sands Resort & Spa.
@@ -30,6 +30,13 @@ const Contact = () => {
   const handleWhatsAppDirect = () => {
     window.open('https://wa.me/917695042440?text=Hello%20Azure%20Sands%20Resort!%20I%20am%20inquiring%20about%20a%20luxury%20vacation.', '_blank');
   };
+
+  useSEO({
+    title: 'VIP Booking Concierge & Contact | The Azure Sands Resort',
+    description: 'Contact our VIP Booking Concierge at The Azure Sands Resort & Spa, Havelock Island. Get directions, phone reservation numbers, and inquire about ferry transfers.',
+    keywords: 'contact Azure Sands resort, Havelock hotel contact number, Andaman resort address, book villa Havelock, resort directions Havelock',
+    ogImage: IMAGES.beachScenery,
+  });
 
   return (
     <MainLayout
@@ -71,6 +78,7 @@ const Contact = () => {
           </Typography>
           <Typography
             variant="h2"
+            component="h1"
             sx={{
               fontFamily: '"Playfair Display", serif',
               fontWeight: 700,
@@ -82,6 +90,7 @@ const Contact = () => {
           >
             Start Your Island Sanctuary Journey
           </Typography>
+
           <Typography
             variant="body1"
             sx={{
@@ -192,12 +201,13 @@ const Contact = () => {
                   sx={{
                     width: '100%',
                     height: '100%',
-                    backgroundImage: 'url(https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80)',
+                    backgroundImage: `url(${IMAGES.beachScenery})`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     filter: 'grayscale(20%) contrast(105%)',
                   }}
                 />
+
                 <Box
                   sx={{
                     position: 'absolute',

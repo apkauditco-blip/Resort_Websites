@@ -3,6 +3,8 @@ import { Box, Container, Typography, Modal, IconButton } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import MainLayout from '../../layouts/MainLayout';
 import GalleryGrid from '../../components/gallery/GalleryGrid';
+import useSEO from '../../hooks/useSEO';
+import IMAGES from '../../constants/images';
 
 const Gallery = () => {
   const [lightboxImage, setLightboxImage] = useState(null);
@@ -14,6 +16,13 @@ const Gallery = () => {
   const closeLightbox = () => {
     setLightboxImage(null);
   };
+
+  useSEO({
+    title: 'Visual Archive & Photo Gallery | The Azure Sands Resort',
+    description: 'Take a visual tour of The Azure Sands Resort in Havelock. Browse photos of our private beach, oceanfront infinity pool, luxury villas, and tropical gardens.',
+    keywords: 'Havelock resort photos, Andaman beach gallery, luxury hotel photography, Azure Sands villas pictures, Havelock island scenic views',
+    ogImage: IMAGES.oceanPoolVilla,
+  });
 
   return (
     <MainLayout currentPath="/gallery" isHeroTransparent={false}>
@@ -31,9 +40,10 @@ const Gallery = () => {
                 mb: 2,
               }}
             >Resort Gallery</Typography>
-            <Typography variant="h2" sx={{ mb: 2, lineHeight: 1.2 }}>
+            <Typography variant="h2" component="h1" sx={{ mb: 2, lineHeight: 1.2 }}>
               Discover the Azure Sands Experience
             </Typography>
+
             <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 680, mx: 'auto' }}>
               Explore our curated collection of villas, oceanfront scenes and unforgettable island experiences. Click any image to view it in full-screen detail.
             </Typography>

@@ -13,7 +13,7 @@ const Hero = ({
   title = 'Experience the Art of Island Luxury',
   subtitle = 'Andaman Resort & Spa  ·  Est. 1994  ·  Havelock Island',
   tagline = 'Where jungle greens meet ocean blues in timeless splendour.',
-  videoUrl = '/videos/hero.mp4',
+  videoUrl = '/videos/herobanner.mp4',
   fallbackImage = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80',
   onDiscoverClick = () => {},
   onWhatsAppClick = () => {},
@@ -81,8 +81,12 @@ const Hero = ({
       <Box sx={{
         position: 'absolute', inset: 0, zIndex: 2,
         background: `
-          radial-gradient(ellipse at center, rgba(26,15,10,0.25) 0%, rgba(26,15,10,0.65) 100%),
-          linear-gradient(to bottom, rgba(26,15,10,0.55) 0%, rgba(26,15,10,0.2) 45%, rgba(26,15,10,0.75) 100%)
+         linear-gradient(
+    to bottom,
+    rgba(101, 67, 33, 0.30) 0%,
+    rgba(101, 67, 33, 0.01) 45%,
+    rgba(101, 67, 33, 0.25) 100%
+  )
         `,
       }} />
 

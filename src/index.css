@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    VINTAGE LUXURY GLOBAL STYLES — The Azure Sands Resort
    Aged parchment, mahogany ink, antique gold ornaments
    ============================================================ */
@@ -99,4 +99,14 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* ── Scroll Margin Offsets for Sticky Header ────────────── */
+#hero, #about, #rooms, #offers, #gallery, #contact {
+  scroll-margin-top: 88px; /* Desktop Header Height */
+}
+@media (max-width: 900px) {
+  #hero, #about, #rooms, #offers, #gallery, #contact {
+    scroll-margin-top: 68px; /* Mobile Header Height */
+  }
 }

@@ -4,7 +4,7 @@ import { Card, CardMedia, CardContent, CardActions, Typography, Button, Box, Sta
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import DoneIcon from '@mui/icons-material/Done';
 
-const OfferCard = ({
+const OfferCard = React.memo(({
   id = 'offer-1',
   title = 'Romantic Honeymoon Escapes',
   description = 'Ignite your romance in paradise with beachside dinners and couple spa therapies.',
@@ -41,7 +41,7 @@ const OfferCard = ({
 
       {/* Image with sepia tint */}
       <Box sx={{ overflow: 'hidden', position: 'relative', pt: '56%' }}>
-        <CardMedia component="img" image={image} alt={title} sx={{
+        <CardMedia component="img" image={image} alt={title} loading="lazy" sx={{
           position: 'absolute', inset: 0, width: '100%', height: '100%',
           objectFit: 'cover', filter: 'sepia(15%) contrast(105%)',
           transition: 'transform 1.2s ease',
@@ -101,7 +101,7 @@ const OfferCard = ({
       </CardActions>
     </Card>
   );
-};
+});
 
 OfferCard.propTypes = {
   id: PropTypes.string, title: PropTypes.string, description: PropTypes.string,

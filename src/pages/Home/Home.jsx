@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Box, Container, Grid, Typography, Button, Stack,
-  Modal, Rating, Card, CardContent, Fade, Grow, IconButton,
+  Modal, Rating, Card, CardContent, Fade, Grow,
 } from '@mui/material';
 import MainLayout from '../../layouts/MainLayout';
 import Hero from './Hero';
@@ -10,6 +11,8 @@ import OfferCard from '../../components/offers/OfferCard';
 import GalleryGrid from '../../components/gallery/GalleryGrid';
 import ContactForm from '../../components/contact/ContactForm';
 import WhatsAppButton from '../../components/common/WhatsAppButton';
+import HomepageSectionNav from '../../components/common/HomepageSectionNav';
+import IMAGES from '../../constants/images';
 
 import PoolIcon from '@mui/icons-material/Pool';
 import WifiIcon from '@mui/icons-material/Wifi';
@@ -23,6 +26,7 @@ import RoomIcon from '@mui/icons-material/Room';
 import StarIcon from '@mui/icons-material/Star';
 
 import useIntersectionObserver from '../../hooks/useIntersectionObserver';
+import useSEO from '../../hooks/useSEO';
 
 /* ── Scroll Reveal wrapper ─────────────────────────────── */
 const ScrollReveal = ({ children, delay = 0, style = {} }) => {
@@ -66,10 +70,20 @@ const SectionHeading = ({ label, title, subtitle }) => (
 
 const Home = () => {
   const [lightboxImage, setLightboxImage] = useState(null);
+  const navigate = useNavigate();
+
+  useSEO({
+    title: 'The Azure Sands Resort & Spa | Luxury Beach Resort Havelock Andaman',
+    description: 'Experience raw tropical beauty and vintage luxury at The Azure Sands Resort & Spa on Beach No. 5, Havelock Island. Book private pool villas and PADI scuba diving packages today.',
+    keywords: 'beach resort in Andaman, Havelock luxury hotel, Andaman resort booking, luxury beach villas Havelock, The Azure Sands Resort, Andaman holiday packages',
+    ogImage: IMAGES.beachScenery,
+  });
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const openWhatsApp = () =>
@@ -80,11 +94,13 @@ const Home = () => {
       onBookNowClick={() => scrollTo('contact')} onWhatsAppClick={openWhatsApp}>
 
       {/* 1 ── HERO */}
-      <Hero
-        title="Experience the Art of Island Luxury"
-        onDiscoverClick={() => scrollTo('rooms')}
-        onWhatsAppClick={openWhatsApp}
-      />
+      <Box id="hero">
+        <Hero
+          title="Experience the Art of Island Luxury"
+          onDiscoverClick={() => scrollTo('about')}
+          onWhatsAppClick={openWhatsApp}
+        />
+      </Box>
 
       {/* 2 ── ABOUT ─────────────────────────────────────── */}
       <Box id="about" className="parchment-bg" sx={{ py: { xs: 10, md: 14 } }}>
@@ -109,8 +125,8 @@ const Home = () => {
                 <Typography variant="body2" sx={{ mb: 4.5 }}>
                   Walk along paths draped in tropical wild orchards, plunge into crystal-clear lagoons teeming with exotic coral marine life, and fall asleep to the gentle whisper of towering padauk palms.
                 </Typography>
-                <Button variant="outlined" color="primary" onClick={() => scrollTo('contact')}
-                  sx={{ px: 4.5, py: 1.5, fontSize: '0.72rem', letterSpacing: '0.18em' }}>
+                <Button variant="outlined" color="primary" onClick={() => navigate('/about')}
+                  sx={{ px: 4.5, py: 1.75, fontSize: '0.72rem', letterSpacing: '0.18em', fontWeight: 600 }}>
                   Discover Our Heritage
                 </Button>
               </ScrollReveal>
@@ -124,16 +140,16 @@ const Home = () => {
                     position: 'absolute', top: '15%', left: 0, width: '72%', height: '72%',
                     border: '8px solid #FDFAF4', boxShadow: '4px 4px 0 #B8860B', zIndex: 1, overflow: 'hidden',
                   }}>
-                    <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=600&q=80"
-                      alt="Beach hammock sunset" className="sepia-tint"
+                    <img src={IMAGES.sunsetHammock}
+                      alt="Beach hammock sunset" className="sepia-tint" loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   </Box>
                   <Box sx={{
                     position: 'absolute', top: 0, right: 0, width: '72%', height: '72%',
                     border: '8px solid #FDFAF4', boxShadow: '6px 6px 0 #2C1810', zIndex: 2, overflow: 'hidden',
                   }}>
-                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=80"
-                      alt="Ocean pool villa" className="sepia-tint"
+                    <img src={IMAGES.oceanPoolVilla}
+                      alt="Ocean pool villa" className="sepia-tint" loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   </Box>
                   {/* Year badge */}
@@ -203,9 +219,9 @@ const Home = () => {
           </ScrollReveal>
           <Grid container spacing={4}>
             {[
-              { id: 'villa', title: 'Oceanfront Private Pool Villa', image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80', price: 450, maxGuests: 3, size: '120 sqm', view: '180° Ocean View', amenities: ['Private Pool', 'Outdoor Shower', 'Personal Butler', 'Oceanfront Deck'] },
-              { id: 'suite', title: 'Azure Jacuzzi Suite', image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80', price: 320, maxGuests: 2, size: '85 sqm', view: 'Partial Lagoon View', amenities: ['Private Jacuzzi', 'Balcony Lounge', 'Gourmet Minibar', 'Espresso Machine'] },
-              { id: 'cottage', title: 'Tropical Garden Cottage', image: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80', price: 220, maxGuests: 4, size: '70 sqm', view: 'Tropical Garden View', amenities: ['Outdoor Bath', 'Private Garden', 'Double Bed', 'Hammock Access'] },
+              { id: 'villa', title: 'Oceanfront Private Pool Villa', image: IMAGES.oceanPoolVilla, price: 450, maxGuests: 3, size: '120 sqm', view: '180° Ocean View', amenities: ['Private Pool', 'Outdoor Shower', 'Personal Butler', 'Oceanfront Deck'] },
+              { id: 'suite', title: 'Azure Jacuzzi Suite', image: IMAGES.jacuzziSuite, price: 320, maxGuests: 2, size: '85 sqm', view: 'Partial Lagoon View', amenities: ['Private Jacuzzi', 'Balcony Lounge', 'Gourmet Minibar', 'Espresso Machine'] },
+              { id: 'cottage', title: 'Tropical Garden Cottage', image: IMAGES.gardenCottage, price: 220, maxGuests: 4, size: '70 sqm', view: 'Tropical Garden View', amenities: ['Outdoor Bath', 'Private Garden', 'Double Bed', 'Hammock Access'] },
             ].map((room, i) => (
               <Grid item xs={12} md={4} key={room.id}>
                 <ScrollReveal delay={i * 120}>
@@ -214,6 +230,12 @@ const Home = () => {
               </Grid>
             ))}
           </Grid>
+          <Box sx={{ display: 'flex', justifyContent: 'center', mt: 6 }}>
+            <Button variant="outlined" color="primary" onClick={() => navigate('/rooms')}
+              sx={{ px: 4.5, py: 1.75, fontSize: '0.72rem', letterSpacing: '0.18em', fontWeight: 600 }}>
+              Explore All Sanctuaries
+            </Button>
+          </Box>
         </Container>
       </Box>
 
@@ -226,9 +248,9 @@ const Home = () => {
           </ScrollReveal>
           <Grid container spacing={4}>
             {[
-              { id: 'honeymoon', title: 'Romantic Honeymoon Getaway', description: 'A sensory escape with romantic beach canopy dinners, couple spa therapies, and fresh tropical flowers.', image: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80', tag: 'Honeymoon Special', priceDetail: '5 Days / 4 Nights', inclusions: ['Candlelit Dining On Beach', '60-Min Couple Spa', 'Exclusive Ferry Transfers'] },
-              { id: 'scuba', title: 'Underwater Scuba Expedition', description: 'World-class Havelock reefs with certified PADI guides, full dive gear, and a luxury villa stay included.', image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80', tag: 'Adventure Special', priceDetail: '6 Days / 5 Nights', inclusions: ['4 Guided Deep Reef Dives', 'Certified PADI Instructors', 'Full Scuba Equipment'] },
-              { id: 'family', title: 'Luxury Family Island Retreat', description: 'Unforgettable family memories with multi-bedroom suites, guided island tours, and kids\' beach sports.', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80', tag: 'Family Special', priceDetail: '7 Days / 6 Nights', inclusions: ['Guided Havelock Boat Tours', 'Kids Beach Sports', 'Private Island BBQ Night'] },
+              { id: 'honeymoon', title: 'Romantic Honeymoon Getaway', description: 'A sensory escape with romantic beach canopy dinners, couple spa therapies, and fresh tropical flowers.', image: IMAGES.sunsetHammock, tag: 'Honeymoon Special', priceDetail: '5 Days / 4 Nights', inclusions: ['Candlelit Dining On Beach', '60-Min Couple Spa', 'Exclusive Ferry Transfers'] },
+              { id: 'scuba', title: 'Underwater Scuba Expedition', description: 'World-class Havelock reefs with certified PADI guides, full dive gear, and a luxury villa stay included.', image: IMAGES.scubaAdventure, tag: 'Adventure Special', priceDetail: '6 Days / 5 Nights', inclusions: ['4 Guided Deep Reef Dives', 'Certified PADI Instructors', 'Full Scuba Equipment'] },
+              { id: 'family', title: 'Luxury Family Island Retreat', description: 'Unforgettable family memories with multi-bedroom suites, guided island tours, and kids\' beach sports.', image: IMAGES.beachScenery, tag: 'Family Special', priceDetail: '7 Days / 6 Nights', inclusions: ['Guided Havelock Boat Tours', 'Kids Beach Sports', 'Private Island BBQ Night'] },
             ].map((offer, i) => (
               <Grid item xs={12} md={4} key={offer.id}>
                 <ScrollReveal delay={i * 120}>
@@ -237,6 +259,12 @@ const Home = () => {
               </Grid>
             ))}
           </Grid>
+          <Box sx={{ display: 'flex', justifyContent: 'center', mt: 6 }}>
+            <Button variant="outlined" color="primary" onClick={() => navigate('/offers')}
+              sx={{ px: 4.5, py: 1.75, fontSize: '0.72rem', letterSpacing: '0.18em', fontWeight: 600 }}>
+              View All Curated Offers
+            </Button>
+          </Box>
         </Container>
       </Box>
 
@@ -250,6 +278,12 @@ const Home = () => {
           <ScrollReveal delay={150}>
             <GalleryGrid onImageClick={(img) => setLightboxImage(img.url)} />
           </ScrollReveal>
+          <Box sx={{ display: 'flex', justifyContent: 'center', mt: 6 }}>
+            <Button variant="outlined" color="primary" onClick={() => navigate('/gallery')}
+              sx={{ px: 4.5, py: 1.75, fontSize: '0.72rem', letterSpacing: '0.18em', fontWeight: 600 }}>
+              Enter Full Visual Archive
+            </Button>
+          </Box>
         </Container>
       </Box>
 
@@ -328,7 +362,7 @@ const Home = () => {
 
                 {/* Map placeholder */}
                 <Box sx={{ flexGrow: 1, minHeight: 200, position: 'relative', overflow: 'hidden', border: '1px solid #D9C9A8', boxShadow: '4px 4px 0 rgba(184,134,11,0.15)' }}>
-                  <Box sx={{ width: '100%', height: '100%', minHeight: 200, backgroundImage: 'url(https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80)', backgroundSize: 'cover', backgroundPosition: 'center', filter: 'sepia(30%) contrast(105%)' }} />
+                  <Box sx={{ width: '100%', height: '100%', minHeight: 200, backgroundImage: `url(${IMAGES.beachScenery})`, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'sepia(30%) contrast(105%)' }} />
                   <Box sx={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(26,15,10,0.3)', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                     <Box sx={{ backgroundColor: '#FDFAF4', border: '1px solid #D9C9A8', p: 2.5, textAlign: 'center', boxShadow: '4px 4px 0 #2C1810' }}>
                       <Typography sx={{ fontFamily: '"Cormorant Garamond", serif', fontWeight: 700, fontSize: '1.1rem', color: '#1A0F0A' }}>The Azure Sands</Typography>
@@ -353,6 +387,7 @@ const Home = () => {
       </Box>
 
       <WhatsAppButton />
+      <HomepageSectionNav />
 
       {/* Lightbox with smooth cinematic transitions */}
       <Modal
